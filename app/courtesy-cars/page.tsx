@@ -5,7 +5,7 @@ import { Lede, QuoteBand, QuoteLink, SectionHeading } from '../../components/wor
 import { courtesyCars } from '../../content/courtesy-cars';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/courtesy-cars/', 'Courtesy cars', 'Meet the five courtesy cars at Second Wind Smash Repairs and find out how to ask for one while your car is in the workshop.');
+export const metadata = pageMetadata('/courtesy-cars/', 'Courtesy cars', 'Meet the workshop’s courtesy cars and find out how to ask for one while your car is in the workshop.');
 
 export default function CourtesyCarsPage() {
   const zephyr = courtesyCars[0];
@@ -17,7 +17,7 @@ export default function CourtesyCarsPage() {
     </div>}>
       <PageHead.Label>Courtesy cars</PageHead.Label>
       <PageHead.Heading>Keep moving while yours is <span className="text-accent-ink">in the booth.</span></PageHead.Heading>
-      <Lede>Courtesy cars are free for customers with a repair booked at Second Wind. We have five, so ask early.</Lede>
+      <Lede>Courtesy cars are free for customers with a repair booked at the workshop. We have five, so ask early.</Lede>
     </PageHead>
     <section className="wrap py-12 sm:py-17" aria-label="Courtesy car bays">
       <Fleet cars={courtesyCars}/>

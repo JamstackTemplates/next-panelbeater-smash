@@ -46,14 +46,23 @@ function validateItems<T extends { id: string }>(name: string, items: readonly T
 }
 
 export function validateBusiness(value = business) {
-  required({ ...value }, 'business', ['name', 'tagline', 'introduction', 'email', 'phone', 'directions', 'timeZone', 'enquiryDescription']);
-  required(value.address, 'business.address', ['street', 'suburb', 'region', 'postcode', 'country']);
+  required({ ...value }, 'business', ['name', 'headline', 'introduction', 'email', 'enquiryDescription']);
+  if (value.address) {
+    required({ ...value.address }, 'business.address', ['street', 'suburb', 'country']);
+    if (!/^[A-Z]{2}$/.test(value.address.country)) throw new Error('business.address.country: expected a two-letter country code');
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) throw new Error('business.email: expected a public email address');
-  if (!/^0\d{9}$/.test(value.phone.replace(/\D/g, ''))) throw new Error('business.phone: expected a ten-digit Australian phone number');
-  try { new Intl.DateTimeFormat('en-AU', { timeZone: value.timeZone }); }
-  catch { throw new Error('business.timeZone: expected an IANA time zone'); }
-  for (const [key, max] of [['latitude', 90], ['longitude', 180]] as const) {
-    if (!Number.isFinite(value.geo[key]) || Math.abs(value.geo[key]) > max) throw new Error(`business.geo.${key}: expected a valid coordinate`);
+  if (value.phone && (!/^\+?[0-9(). -]{5,32}$/.test(value.phone) || value.phone.replace(/\D/g, '').length < 5)) {
+    throw new Error('business.phone: expected a public phone number');
+  }
+  if (value.timeZone) {
+    try { new Intl.DateTimeFormat('en', { timeZone: value.timeZone }); }
+    catch { throw new Error('business.timeZone: expected an IANA time zone'); }
+  }
+  if (value.geo) {
+    for (const [key, max] of [['latitude', 90], ['longitude', 180]] as const) {
+      if (!Number.isFinite(value.geo[key]) || Math.abs(value.geo[key]) > max) throw new Error(`business.geo.${key}: expected a valid coordinate`);
+    }
   }
   validateHours(value.hours);
 }

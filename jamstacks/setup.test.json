@@ -1,0 +1,28 @@
+{
+  "domain": "elanreed.example",
+  "values": {
+    "name": "Élan & Reed Collision Repair",
+    "timeZone": "America/Chicago",
+    "description": "A Minneapolis body shop for crash damage, dents and refinishing. Get a written estimate, ask about rental options or arrange an inspection with our repair team.",
+    "headline": "Ready for the road again",
+    "introduction": "From bumper damage to full resprays, our team documents the work, talks with your insurer and helps keep your week on track.",
+    "email": "estimates@elanreed.example",
+    "phone": "(612) 555-0153",
+    "address": {
+      "streetAddress": "Bay 4, 4800 Cedar Ave",
+      "addressLocality": "Minneapolis",
+      "addressRegion": "MN",
+      "postalCode": "55407",
+      "addressCountry": "US"
+    },
+    "hours": {
+      "monday": "08:30–18:00",
+      "tuesday": "08:30–18:00",
+      "wednesday": "10:00–19:00",
+      "thursday": "08:30–18:00",
+      "friday": "08:30–16:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

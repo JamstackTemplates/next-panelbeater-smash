@@ -1,6 +1,10 @@
 // Full-day Queensland public holidays, including the Brisbane show holiday.
 // https://www.qld.gov.au/recreation/travel/holidays/public
 // Christmas Eve's 6 pm holiday starts after the workshop has closed.
+// Enable after confirming the dates and closing notice for the workshop’s location.
+export const useWorkshopClosures: boolean = true;
+export const workshopClosureNotice = 'Closed on Queensland public holidays.';
+
 export const workshopClosures = {
   from: '2026-01-01',
   through: '2029-12-31',

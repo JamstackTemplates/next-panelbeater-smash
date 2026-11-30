@@ -16,12 +16,20 @@ function HeroBand({ children }: Children) {
   </section>;
 }
 
-function HeroHeading({ children }: Children) {
-  return <h1 className="mt-4 text-[clamp(2.8rem,7vw,4.3rem)] leading-[.99] lg:mt-5 lg:text-[clamp(3.25rem,4.75vw,5.2rem)]">{children}</h1>;
+function HeroHeading({ children }: { children: string }) {
+  const sentences = children.split(/(?<=[.!?])\s+/);
+  const words = children.split(/\s+/);
+  const accent = sentences.length > 1 ? sentences.at(-1)! : words.slice(-3).join(' ');
+  const opening = sentences.length > 1 ? sentences.slice(0, -1).join(' ') : words.slice(0, -3).join(' ');
+
+  return <h1 className="mt-4 wrap-anywhere text-[clamp(2.8rem,7vw,4.3rem)] leading-[.99] lg:mt-5 lg:text-[clamp(3.25rem,4.75vw,5.2rem)]">
+    {opening && <>{opening}{' '}<br /></>}
+    <span className="text-accent-ink">{accent}</span>
+  </h1>;
 }
 
 function HeroIntro({ children }: Children) {
-  return <p className="max-w-[32rem] pt-4 text-[clamp(1.03rem,1.55vw,1.25rem)] leading-snug text-muted lg:pt-1">{children}</p>;
+  return <p className="max-w-[32rem] whitespace-pre-line wrap-anywhere pt-4 text-[clamp(1.03rem,1.55vw,1.25rem)] leading-snug text-muted lg:pt-1">{children}</p>;
 }
 
 const heroBoothAlt = 'A hatchback in the downdraft spray booth, with matte grey primer and kraft masking paper on the rear half and gleaming Ocean Metallic paint on the front half';

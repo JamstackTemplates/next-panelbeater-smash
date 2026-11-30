@@ -4,6 +4,7 @@ import { JobFacts, PaintChip, SprayPass } from '../components/repairs';
 import { SiteLink } from '../components/site-link';
 import { WorkshopSection } from '../components/workshop-details';
 import { Lede, QuoteBand, QuoteLink, SectionHeading, Tape } from '../components/workshop-ui';
+import { business, headline, introduction } from '../content/business';
 import { availableCarCount, courtesyCars } from '../content/courtesy-cars';
 import { repairs } from '../content/repairs';
 import { services } from '../content/services';
@@ -17,11 +18,11 @@ export default function HomePage() {
   return <>
     <Hero>
       <div className="self-end">
-        <Tape>Panel &amp; paint · Woolloongabba</Tape>
-        <Hero.Heading>Had a prang?<br/><span className="text-accent-ink">Take a breath.</span></Hero.Heading>
+        <Tape>Panel &amp; paint{business.address && ` · ${business.address.suburb}`}</Tape>
+        <Hero.Heading>{headline}</Hero.Heading>
       </div>
       <Hero.Artwork><span>Primer &amp; masking</span><span className="text-accent-ink">Ocean Metallic · OCN-41</span></Hero.Artwork>
-      <Hero.Intro>Panel, paint and hail repairs in Woolloongabba. We’ll help with the insurance claim and lend you a courtesy car while yours is in the booth.</Hero.Intro>
+      <Hero.Intro>{introduction}</Hero.Intro>
       <Hero.Actions>
         <QuoteLink>Ask for a free repair quote</QuoteLink>
         <SiteLink className="text-link py-1 min-[520px]:px-2" href="/claims/">How claims work</SiteLink>
@@ -82,7 +83,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <WorkshopSection>Find the workshop</WorkshopSection>
+    <WorkshopSection>{business.address ? 'Find the workshop' : 'Workshop hours'}</WorkshopSection>
 
     <QuoteBand>
       <h2 className="max-w-3xl text-xl leading-tight text-tape-ink sm:text-[clamp(1.5rem,2.8vw,2.4rem)]">Send us a few words about the damage and we’ll reply with a time for a free assessment.</h2>

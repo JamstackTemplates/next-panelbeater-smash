@@ -32,6 +32,25 @@ export function validateHours(hours: readonly OpeningHours[]): void {
   }
 }
 
+/** Read weekday ranges and single days. Omitted days are closed. */
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const labels = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = [];
+  for (const item of schedule.split(';')) {
+    const entry = item.trim();
+    const match = /^([A-Z][a-z])(?:-([A-Z][a-z]))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry);
+    if (!match) throw new Error(`Invalid opening hours: ${entry}`);
+    const [, start, end, opens, closes] = match;
+    const first = labels.indexOf(start);
+    const last = labels.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry}`);
+    for (const day of DAYS.slice(first, last + 1)) hours.push({ day, opens, closes });
+  }
+  validateHours(hours);
+  return hours;
+}
+
 export function displayTime(value: string) {
   const [hour, minute] = value.split(':').map(Number);
   return `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'am' : 'pm'}`;
@@ -41,7 +60,7 @@ export const neutralHours = 'Workshop hours';
 
 /** Advance local calendar dates in UTC after extracting the workshop's local time. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date(), closures?: Closures): string {
-  if (!timeZone) return neutralHours;
+  if (!timeZone || !hours.length) return neutralHours;
   let parts: Intl.DateTimeFormatPart[];
   try {
     parts = new Intl.DateTimeFormat('en-AU', {

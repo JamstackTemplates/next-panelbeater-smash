@@ -5,7 +5,7 @@ import { Lede, QuoteBand, QuoteLink, SectionHeading } from '../../components/wor
 import { repairs } from '../../content/repairs';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/repairs/', 'Repairs', 'See sample panel, paint, hail and collision repairs from the Second Wind booth in Woolloongabba.');
+export const metadata = pageMetadata('/repairs/', 'Repairs', 'See sample panel, paint, hail and collision repairs from the workshop.');
 
 export default function RepairsPage() {
   return <>

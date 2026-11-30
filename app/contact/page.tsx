@@ -43,19 +43,21 @@ export default function ContactPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl">Email or phone</h2>
+          <h2 className="text-2xl">{workshopPhone ? 'Email or phone' : 'Email'}</h2>
           <a href={workshopEmail} className="text-link block wrap-anywhere">{business.email}</a>
-          <a href={workshopPhone} className="text-link inline-flex items-center gap-2"><Icon name="phone" className="size-5"/>{business.phone}</a>
+          {workshopPhone && <a href={workshopPhone} className="text-link inline-flex items-center gap-2"><Icon name="phone" className="size-5"/>{business.phone}</a>}
           <p className="text-muted">Photos help. Email them to <a href={workshopEmail} className="text-link wrap-anywhere">{business.email}</a> after you’ve sent your message.</p>
           <CopyEmail email={business.email}/>
         </section>
 
-        <section className="panel-gap space-y-3 pt-5">
-          <h2 className="text-2xl">Visit the workshop</h2>
+        {(business.address || business.hours.length > 0) && <section className="panel-gap space-y-3 pt-5">
+          <h2 className="text-2xl">{business.address ? 'Visit the workshop' : 'Workshop hours'}</h2>
           <AddressDetails/>
-          <p className="font-mono text-sm"><WorkshopStatus/></p>
-          <HoursTable/>
-        </section>
+          {business.hours.length > 0 && <>
+            <p className="font-mono text-sm"><WorkshopStatus/></p>
+            <HoursTable/>
+          </>}
+        </section>}
       </div>
     </div>
   </>;

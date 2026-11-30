@@ -17,21 +17,20 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
+`content/business.ts` holds the Jamstacks setup literals for the hero headline, introduction, email, phone, street address and weekly schedule. When building a
 site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Edit the site name, search description and time zone in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 ## Second Wind content ownership
 
 The five route files under `app/` own page copy and composition. `content/business.ts` owns the
-shared workshop details and weekly hours. `content/closures.ts` owns dated public holiday exceptions.
+workshop setup literals, directions, Saturday note and optional map coordinates. `content/closures.ts` owns dated public holiday exceptions.
 The price sheet is in `content/services.ts`, the gallery and featured job are in
 `content/repairs.ts`, and the fleet is in `content/courtesy-cars.ts`. Change a fleet car’s
 `available` flag to update its sign and the Home count. See README.md for field meanings.

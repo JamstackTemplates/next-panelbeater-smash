@@ -30,16 +30,27 @@ Edit headings, introductions, calls to action and page-specific copy in `app/pag
 
 | File | Editable data |
 | --- | --- |
-| `content/business.ts` | Name, tagline, email, phone, address, directions, approximate map coordinates and weekly hours. Use `HH:MM` local times with the opening time before the closing time. Omit closed days. Update `timeZone` here and in `site.config.json` if the location changes. |
+| `content/business.ts` | Homepage headline and introduction, email, phone, street address, directions, workshop location and weekly opening schedule. |
 | `content/closures.ts` | Full-day Queensland public holidays and Brisbane’s show holiday. Dates use local `YYYY-MM-DD`. The published calendar covers 2026–2029. Extend the date list and `through` together when new dates are published. Outside the calendar’s range the site displays “Workshop hours.” |
 | `content/services.ts` | Price sheet rows. `priceFrom` is whole AUD, with `0` for free and `null` for assessment. `typicalDays` is the working-day range. `insuranceWork` identifies work eligible for insurance. Choose an icon from `serviceIcons`. |
 | `content/repairs.ts` | Gallery jobs. Give each job a stable lowercase hyphenated `id` that becomes its page anchor, plus a supported `body`, `damage` and `zone`, panel names, working days, claim flag, story and paint code, name and six-digit hex. Set `featured: true` on exactly one job for Home. |
 | `content/courtesy-cars.ts` | Fleet details, including body, 2–8 seats, automatic or manual transmission, petrol or hybrid fuel, tow bar, six-digit paint hex, availability and note. |
-| `site.config.json` | Public name, meta description, domain, time zone and Jamstacks configuration. Update the name here and in `content/business.ts` when renaming. The provisioner may add `provisioningId`. |
+| `site.config.json` | Public name, meta description, domain, time zone and Jamstacks configuration. The provisioner may add `provisioningId`. |
 | `app/tailwind.input.css`, `components/workshop-art.tsx` | Day and night palettes, panel and tape treatments, fonts and SVG artwork |
 | `lib/metadata.ts`, `lib/structured-data.ts`, `app/sitemap.ts` | Social metadata, content-driven `AutoBodyShop` data and indexed routes |
 
 The content checks name the collection item and field to fix. Queensland holiday dates come from the [Queensland Government public holidays calendar](https://www.qld.gov.au/recreation/travel/holidays/public).
+
+The Jamstacks setup form fills in the workshop details when the site is created. For later edits,
+update the name, search description and time zone in `site.config.json`, and the contact details,
+headline, introduction and schedule in `content/business.ts`. Keep the five address lines in order
+and leave the region or postcode line empty if needed. Use same-day entries such as
+`Mo-Fr 07:30–17:00; Sa 08:00–12:00` and omit closed days. An empty phone, address or schedule hides that detail.
+
+When the setup address changes, the map follows the new address and the old directions, street
+sketch and coordinates are removed from the public site. A change to the address or time zone
+also disables the sample holiday calendar. To publish your own closures, update the notice and
+dates in `content/closures.ts` and set `useWorkshopClosures` to `true`.
 
 ### Change a courtesy car’s availability
 

@@ -15,7 +15,7 @@ export interface CourtesyCar {
 }
 
 export const courtesyCars: readonly CourtesyCar[] = [
-  { id: 'zephyr', name: 'Zephyr', body: 'hatch', seats: 5, transmission: 'automatic', fuel: 'petrol', towBar: false, colourHex: '#1C5A78', available: true, note: 'Easy to park around the Gabba.' },
+  { id: 'zephyr', name: 'Zephyr', body: 'hatch', seats: 5, transmission: 'automatic', fuel: 'petrol', towBar: false, colourHex: '#1C5A78', available: true, note: 'Easy to park in tight spaces.' },
   { id: 'southerly', name: 'Southerly', body: 'sedan', seats: 5, transmission: 'automatic', fuel: 'hybrid', towBar: false, colourHex: '#A7ADB2', available: true, note: 'Our most economical car.' },
   { id: 'trade-wind', name: 'Trade Wind', body: 'wagon', seats: 5, transmission: 'automatic', fuel: 'petrol', towBar: true, colourHex: '#3E6B4F', available: false, note: 'Room for the dog and a trailer.' },
   { id: 'brisa', name: 'Brisa', body: 'suv', seats: 7, transmission: 'automatic', fuel: 'petrol', towBar: true, colourHex: '#EEF0EE', available: true, note: 'Seven seats for the school run.' },

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, workshopPhone } from '../content/business.ts';
 import { availableCarCount, baySign, courtesyCars } from '../content/courtesy-cars.ts';
 import { damageTypes, filterRepairs, repairs } from '../content/repairs.ts';
 import { services } from '../content/services.ts';
@@ -23,9 +23,10 @@ function invalidFields<T extends { id: string }>(
 test('all workshop content is valid and errors name the business field', () => {
   assert.doesNotThrow(validateWorkshopContent);
   assert.throws(() => validateBusiness({ ...business, email: 'bad' }), /business\.email/);
-  assert.throws(() => validateBusiness({ ...business, phone: '' }), /business\.phone/);
-  assert.throws(() => validateBusiness({ ...business, address: { ...business.address, street: '' } }), /business\.address\.street/);
-  assert.throws(() => validateBusiness({ ...business, geo: { ...business.geo, latitude: 96 } }), /business\.geo\.latitude/);
+  assert.doesNotThrow(() => validateBusiness({ ...business, phone: '', address: null, geo: null, hours: [], timeZone: '' }));
+  assert.throws(() => validateBusiness({ ...business, phone: '123' }), /business\.phone/);
+  assert.throws(() => validateBusiness({ ...business, address: { street: '', suburb: 'Example', region: '', postcode: '', country: 'AU' } }), /business\.address\.street/);
+  assert.throws(() => validateBusiness({ ...business, geo: { latitude: 96, longitude: 0 } }), /business\.geo\.latitude/);
   assert.throws(() => validateBusiness({ ...business, timeZone: 'Mars/Base' }), /business\.timeZone/);
   assert.throws(() => validateClosures({ from: '2026-01-01', through: '2026-12-31', dates: ['2026-02-30'] }), /closures\[2026-02-30\]/);
   assert.throws(() => validateClosures({ from: '2026-01-01', through: '2026-12-31', dates: ['2026-05-04', '2026-05-04'] }), /duplicate date/);
@@ -77,13 +78,13 @@ test('the fleet validates each field and Brisa’s flag changes the count and ba
 test('AutoBodyShop schema comes from workshop content and escapes closing script tags', () => {
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'AutoBodyShop');
-  assert.equal(schema.address.streetAddress, business.address.street);
-  assert.equal(schema.telephone, business.phone);
+  assert.equal(schema.address?.streetAddress, business.address?.street);
+  assert.equal(schema.telephone, workshopPhone.slice(4) || undefined);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.geo.latitude, business.geo.latitude);
-  assert.equal(schema.geo.longitude, business.geo.longitude);
-  assert.deepEqual(schema.openingHoursSpecification.map(({ opens, closes }) => ({ opens, closes })),
-    business.hours.map(({ opens, closes }) => ({ opens, closes })));
+  assert.equal(schema.geo?.latitude, business.address ? business.geo?.latitude : undefined);
+  assert.equal(schema.geo?.longitude, business.address ? business.geo?.longitude : undefined);
+  assert.deepEqual(schema.openingHoursSpecification?.map(({ opens, closes }) => ({ opens, closes })),
+    business.hours.length ? business.hours.map(({ opens, closes }) => ({ opens, closes })) : undefined);
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);
   assert.ok(!encoded.includes('<'), 'JSON-LD must escape <');

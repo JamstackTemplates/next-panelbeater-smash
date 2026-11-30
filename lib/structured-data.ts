@@ -1,4 +1,4 @@
-import { business } from '../content/business.ts';
+import { business, workshopPhone } from '../content/business.ts';
 import { absoluteUrl } from './paths.ts';
 import { site } from './site.ts';
 
@@ -8,20 +8,25 @@ export function businessStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoBodyShop',
-    name: business.name,
+    name: site.name,
     description: site.description || business.introduction,
     email: business.email,
-    telephone: business.phone,
+    ...(workshopPhone ? { telephone: workshopPhone.slice(4) } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: address.street, addressLocality: address.suburb,
-      addressRegion: address.region, postalCode: address.postcode, addressCountry: address.country,
-    },
-    geo: { '@type': 'GeoCoordinates', ...geo },
-    openingHoursSpecification: hours.map(({ day, opens, closes }) => ({
-      '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day}`, opens, closes,
-    })),
+    ...(address ? {
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: address.street, addressLocality: address.suburb, addressCountry: address.country,
+        ...(address.region ? { addressRegion: address.region } : {}),
+        ...(address.postcode ? { postalCode: address.postcode } : {}),
+      },
+      ...(geo ? { geo: { '@type': 'GeoCoordinates', ...geo } } : {}),
+    } : {}),
+    ...(hours.length ? {
+      openingHoursSpecification: hours.map(({ day, opens, closes }) => ({
+        '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day}`, opens, closes,
+      })),
+    } : {}),
   };
 }
 
